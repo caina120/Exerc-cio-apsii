@@ -1,1 +1,98 @@
+//MallardDuck.java
+package duck;
 
+
+public class MallardDuck extends Duck {
+
+    public MallardDuck() {
+        flyBehavior = new FlyWithWings();
+        quackBehavior = new Quack();
+    }
+
+    @Override
+    public void display() {
+        System.out.println("I'm a real Mallard duck");
+    }
+}
+
+
+}
+//QuackBehavior.java
+package duck;
+
+public interface QuackBehavior {
+   void quack();
+}
+//duck.java
+package duck;
+
+
+public abstract class Duck {
+
+    FlyBehavior flyBehavior;
+    QuackBehavior quackBehavior;
+
+    public abstract void display();
+
+    public void performFly() {
+        flyBehavior.fly();
+    }
+
+    public void performQuack() {
+        quackBehavior.quack();
+    }
+
+    public void swim() {
+        System.out.println(
+            "All ducks float, even decoys!"
+        );
+    }
+
+    public void setFlyBehavior(FlyBehavior fb) {
+        flyBehavior = fb;
+    }
+
+    public void setQuackBehavior(QuackBehavior qb) {
+        quackBehavior = qb;
+    }
+}
+//flyBehavior.java
+package duck;
+
+public interface FlyBehavior {
+      void fly();
+}
+//flyNoway.java
+package duck;
+
+public class FlyNoway implements FlyBehavior {
+     public void fly() {
+    	  System.out.println("I can't fly");
+     }
+}
+//flyWithWings.java
+package duck;
+
+public class FlyWithWings implements FlyBehavior {
+     public void fly() {
+    	 system.out.println("I´m flying!!");
+     }
+}
+//muteQuack.java
+package duck;
+
+public class muteQuack implements QuackBehavior {
+   public void quack() {
+	   
+	   System.out.println("silence");
+   }
+}
+//quack.java
+package duck;
+
+public class quack implements QuackBehavior {
+    public void quack() {
+    	
+    	System.out.println("Quack");
+    }
+}
